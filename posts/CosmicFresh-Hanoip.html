@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <link rel="icon" type="image/png" href="/favicon.ico">
+  <link rel="stylesheet" type="text/css" href="/css/style.css">
+  <script src="https://kit.fontawesome.com/6973571aae.js" crossorigin="anonymous"></script>
+  <title>Const Coccinelle</title>
+<meta property="og:title" content="CosmicFresh-Hanoip Kernel" />
+      <meta property="og:description" content="Custom kernel for Hanoip." />
+      <meta property="og:type" content="article" />
+      <meta property="og:url" content="/posts/CosmicFresh-Hanoip" />
+      <meta property="og:image" content="https://const.eu.org/CosmicFresh.jpg" />
+
+</head>
+
+<h1 class="main-header">Const Coccinelle</h1>
+<nav>
+  <a href="/index"> <i class="fa-solid fa-user-astronaut"></i> Home</a>
+  <a href="/about"> <i class="fa-solid fa-qrcode"></i> About</a>
+  <a href="https://p.const.eu.org"> <i class="fa-solid fa-paste"></i> Paste</a>
+  <a href="/archive"> <i class="fa-solid fa-box-archive"></i> Archive</a>
+  <a href="/uses"> <i class="fa-solid fa-microchip"></i> Uses</a>
+</nav>
+
+<article>
+<center>
+<img src="../img/CosmicFresh.png" style="border: 0px">
+</center>
+<center>
+<strong>A CAF rebased kernel for Moto G40 Fusion / G60</strong>
+</center>
+<details>
+<summary>
+CONTENTS
+</summary>
+<ul>
+<li><a href="#features">Features</a></li>
+<li><a href="#changelog">Changelog</a></li>
+<li><a href="#notice">Notice</a></li>
+<li><a href="#instructions">Flashing instructions</a></li>
+<li><a href="#downloads">Downlod links</a></li>
+<li><a href="#sources">Source code</a></li>
+<li><a href="#credits">Thanks to</a></li>
+</ul>
+</details>
+<h2 id="features">/ Features / <a name="features"></a></h2>
+<ul>
+<li><p>PureCAF base
+<code>v4.14.206 with LA.UM.9.1-11900-SMxxx0.0</code><br />
+</p></li>
+<li><p>Latest <code>upstream-f2fs-stable-linux-4.14.y</code>
+merged<br />
+</p></li>
+<li><p><code>QCACLD-3.0</code> + Audio-kernel + Data-kernel<br />
+</p></li>
+<li><p>Sultan’s SimpleLMK as the default lmk.<br />
+</p></li>
+<li><p>Selectively picked Sultan’s patches<br />
+</p></li>
+<li><p>Power usage optimizations<br />
+</p></li>
+<li><p>Memory management optimizations<br />
+</p></li>
+<li><p>Network stack optimizations<br />
+</p></li>
+<li><p>Scheduler optimizations<br />
+</p></li>
+<li><p>Optimized CPU freq table and energy model for improved battery
+life<br />
+</p></li>
+<li><p>RMNET extensions ported for improved network perf<br />
+</p></li>
+<li><p>UFS fixes ported from google<br />
+</p></li>
+<li><p>Latest exfat driver merged<br />
+</p></li>
+<li><p>Compiled with GCC 13 with DCE enabled<br />
+</p></li>
+<li><p>Using zswap + vbswap to replace zram:</p>
+<ul>
+<li>Backported z3fold memory allocator<br />
+</li>
+<li>Backported zswap changes from mainline<br />
+</li>
+<li>Samsung zswap hacks forwardported<br />
+</li>
+</ul></li>
+<li><p>MGLRU Backported from mainline<br />
+TL;DR:</p>
+<blockquote>
+<p>According to Google’s fleetwide profiling, multi-generational LRU
+yields an “overall 40% decrease in kswapd [the kernel daemon that
+manages virtual memory] CPU usage,” an “85% decrease in the number of
+low-memory kills at the 75th percentile,” and an “18% decrease in app
+launch times at the 50th percentile.”</p>
+</blockquote></li>
+</ul>
+<details>
+<summary>
+And more
+</summary>
+<ul>
+<li>FUSE patches backported from mainline<br />
+</li>
+<li>eBPF patches backported from mainline<br />
+</li>
+<li>Latest CGROUP backported from mainline<br />
+</li>
+<li>vDSO 32 patches to improve 32-bit performance<br />
+</li>
+<li>Nuked debug cruft to reduce overhead kernel wide<br />
+</li>
+<li>Affined important services to Big cluster<br />
+</li>
+<li>Nuked useless wakelocks to improve idle drain<br />
+</li>
+<li>Support for KCAL</li>
+</ul>
+</details>
+<h2 id="changelog">/ Changelog / <a name="changelog"></a></h2>
+<summary>
+R5:
+</summary>
+<ul>
+<li>Drop zram in favour of zswap + vbswap combo<br />
+</li>
+<li>Drop SCHED_RR changes<br />
+</li>
+<li>Rice the walt scheduler<br />
+</li>
+<li>Drop Msm perf driver<br />
+</li>
+<li>Switch to Efficient freqs calculated using pancha’s method<br />
+</li>
+<li>Drop Damon<br />
+</li>
+<li>Switch back to Sultan’s SimpleLMK<br />
+</li>
+<li>Reduce unnecessary usage of pm_qos<br />
+</li>
+<li>Bring back backported smem/s2mp/rpmsg drivers<br />
+</li>
+<li>Switch to tcp bbr+fq_codel<br />
+</li>
+<li>Merge RedHat’s cfq tunings to improve io perf<br />
+</li>
+<li>Use step_wise as the thermal governor instead of moto
+userspace<br />
+</li>
+<li>Merge zswap + z3fold backports from mainline<br />
+</li>
+<li>Merge CGROUP backports<br />
+</li>
+<li>Reduce idle/active drain<br />
+</li>
+<li>Much faster resume from suspend</li>
+</ul>
+<details>
+<summary>
+R4:
+</summary>
+<ul>
+<li>Complete rebase and rebuild<br />
+</li>
+<li>Bring back mglru<br />
+</li>
+<li>Backport Amazon’s Data Access MONitor<br />
+</li>
+<li>Enable Damon’s proactive reclaim<br />
+</li>
+<li>Multithreaded kswapd and affined it to little cluster<br />
+</li>
+<li>Create 6 kswapd threads <a href="#fuckme">[1]</a><br />
+</li>
+<li>Enable zram deduplication for additional ram savings<br />
+</li>
+<li>Drop oplus mm hacks<br />
+</li>
+<li>LZ4 decompression speed improvements<br />
+</li>
+<li>Improvements to video recording bitrate<br />
+</li>
+<li>Drop RMNET extensions as it affected active drain<br />
+</li>
+<li>Drop ram variants<br />
+</li>
+<li>Drop a lot of changes that regressed the kernel<br />
+</li>
+<li>Drop efficient freqs for now<br />
+</li>
+<li>Drop backported smem/s2mp/rpmsg drivers<br />
+</li>
+<li>Drop SimpleLMK<br />
+</li>
+<li>Drop <code>FUSE_PASSTHROUGH</code> for now<br />
+</li>
+<li>Selectively pick sultan’s changes to kswapd<br />
+</li>
+<li>Pick sultan’s fixes to vmpressure<br />
+[1]: <a name="fuckme"></a></li>
+</ul>
+<blockquote>
+<p>We have already affined kswapd’s kthreads to the little cluster and
+since our little cluster has 6 cores, I thought it would be better for
+each core to have its own thread.</p>
+</blockquote>
+</details>
+<details>
+<summary>
+R3A:
+</summary>
+<ul>
+<li>Fix an increase in active drain<br />
+</li>
+<li>Linearize power drain</li>
+</ul>
+</details>
+<details>
+<summary>
+R3:
+</summary>
+<ul>
+<li>mmap/mremap backported from mainline<br />
+</li>
+<li>vmalloc backported from mainline<br />
+</li>
+<li>tlb backported from mainline<br />
+</li>
+<li>Timer optimizations<br />
+</li>
+<li>Removed RTB(interrupt) logging<br />
+</li>
+<li>jump_label patches from upstream<br />
+</li>
+<li>Fixed a regression that hurt power usage<br />
+</li>
+<li>rwsem backported from upstream<br />
+</li>
+<li>Latest arm routines<br />
+</li>
+<li>loop driver patches from upstream<br />
+</li>
+<li>futex and mutex backports<br />
+</li>
+<li>Selinux backports<br />
+</li>
+<li>smem/s2mp/rpmsg drivers backported from 5.4<br />
+</li>
+<li>Fixed a major source of idle drain<br />
+</li>
+<li>Fixed single tap to wake up in stock rom<br />
+</li>
+<li>Improved syscall speed<br />
+</li>
+<li>Improved graphics performance<br />
+</li>
+<li>Improved system power usage<br />
+</li>
+<li>Improved overall system fluidity</li>
+</ul>
+</details>
+<details>
+<summary>
+R2:
+</summary>
+<ul>
+<li>Switch to SimpleLMK<br />
+</li>
+<li>Drop MGLRU<br />
+</li>
+<li>Drop A12 binder backport<br />
+</li>
+<li>Re-enable EDL mode<br />
+</li>
+<li>Optimize Network stack<br />
+</li>
+<li>Fix active drain issue<br />
+</li>
+<li>Drop CGROUP backports<br />
+</li>
+<li>Optimize memory management</li>
+</ul>
+</details>
+<details>
+<summary>
+R1:
+</summary>
+<p>
+<ul>
+<li>
+Initial build
+</li>
+</ul>
+</p>
+</details>
+<h3 id="notice">/ Notice / <a name="notice"></a></h3>
+<ul>
+<li>This kernel is an interactivity focused one, which<br />
+implies that I am ready to sacrifice some throughput<br />
+for improved latency.</li>
+<li>This kernel is not meant to be customized by the user.</li>
+<li>Check your fingerprint sensor version before flashing the kernel.
+<ul>
+<li>Device info hw app -&gt; Fingerprint: if it shows FPC then flash
+FPC,<br />
+</li>
+<li>if it shows something else then flash CPO.</li>
+</ul></li>
+<li>Flash correct build according to your fp sensor.</li>
+</ul>
+<h3 id="flashing-instructions">/ Flashing instructions /
+<a name="instructions"></a></h3>
+<ul>
+<li>Reboot to recovery</li>
+<li>Flash the the correct kernel build</li>
+<li>Enjoy</li>
+</ul>
+<h3 id="downloads">/ Downloads / <a name="downloads"></a></h3>
+<ul>
+<li><strong>CosmicFresh-R5-FPC</strong> - <a
+href="https://github.com/Dark-Matter7232/CosmicFresh-Hanoip/releases/download/R5/CosmicFresh-R5-FPC.zip">Download</a></li>
+<li><strong>CosmicFresh-R5-CPO</strong> - <a
+href="https://github.com/Dark-Matter7232/CosmicFresh-Hanoip/releases/download/R5/CosmicFresh-R5-CPO.zip">Download</a></li>
+</ul>
+<h3 id="sources">/ Sources / <a name="sources"></a></h3>
+<p><strong>Kernel source</strong> - <a
+href="https://github.com/Dark-Matter7232/CosmicFresh-Hanoip">Click
+here</a></p>
+<hr>
+<h3 id="thanks-to">/ Thanks to / <a name="credits"></a></h3>
+<ul>
+<li>KenHV<br />
+</li>
+<li>Kerneltoast<br />
+</li>
+<li>realJohnGalt<br />
+</li>
+<li>Mochi-Mochi<br />
+</li>
+<li>Kdrag0n<br />
+</li>
+<li>Panchajanya1999<br />
+</li>
+<li>xNombre<br />
+</li>
+<li>cyberknight777 and some other wonderful people.</li>
+</ul>
+<p id="lastUpdated-css">
+Updated on <span id="lastUpdated"></span>
+</p>
+<hr>
+<script src="https://utteranc.es/client.js"
+        repo="Dark-Matter7232/Dark-Matter7232.github.io"
+        issue-term="pathname"
+        theme="github-dark-orange"
+        crossorigin="anonymous"
+        async>
+</script>
+</article>
+
+<script>
+  document.getElementById("lastUpdated").innerHTML = document.lastModified;
+</script>
+
+<footer>
+  <hr>
+  <i class="far fa-copyright fa-fw"></i>2020-2022 Const | Made with ❤ in India</p>
+</footer>
+</body>
